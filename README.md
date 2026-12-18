@@ -84,7 +84,7 @@ All five existing Tetris projects are untouched. This project is `D:/Tetris-Arca
 - 65 Python tests passed, including real finger-event input at five portrait sizes, caption clearance, rounded type, unchanged gameplay geometry, Hold/storage/scoring and settings.
 - Real Chrome/WebAssembly: original gameplay layout at five portrait and two wide/landscape sizes; actual touch, Hold, rotation, Drop, idle gravity, numeric controls, themes, named scores, Continue, offline reload and no browser/Python errors.
 - Native/WebAssembly: 160 seeded action states including Hold and all 25 gravity intervals matched.
-- Physical Android 1.1.2 testing: pending user unlock. The connected phone is locked/dozing, so SDL cannot create its visible surface. Prior 1.1.1 was physically validated; that is not claimed as validation of 1.1.2. The new APK is built/signed/alignment-checked and contains both bundled fonts and licenses.
+- Physical Android 1.1.2 validation completed on Moto g86 Power 5G / Android 16 after unlocking: 30 check categories plus all 11 keyboard-binding rows passed. Gameplay, Pause edge taps, portrait layout, themes, settings, Restart/Home, leaderboard/help, name entry/Save score, Quit and save recovery passed. No app-code changes were needed. The tested installed APK hash matches the public download. Test diagnostics were removed and saved settings restored.
 - Packaged Windows EXE launched in both themes, fell without input, captured screenshots and exited successfully.
 - APK signature, 16 KB ZIP/ELF alignment and 118 ARM64 native modules verified. No Kivy Python framework or HTML/CSS/JavaScript game assets in APK.
 - 444 audited source/asset hashes across the five existing projects remained unchanged.
@@ -101,3 +101,5 @@ The previous font was FreeSans. The new bundled static fonts use Fredoka at weig
 Sources: [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka), [Nunito](https://github.com/google/fonts/tree/main/ofl/nunito). The generated static instances can optionally be rebuilt using fontTools 4.61.1; this is a development-only dependency, unnecessary to run or package the bundled game.
 
 Regression-first verification reproduced three issues before fixes: the wrong font rendering, the caption touching the board edge, and missed Pause taps just outside its visible border. The corrected tests and the full Python suite pass. Android device testing requires an awake, unlocked phone; a sleeping/keyguard-blocked surface must not be reported as an application crash.
+
+Completed physical device evidence is available in TEST_RESULTS.md / TEST_RESULTS.json and the release verification attachment. The source ZIP was created before the final phone run and retains its historical pending-test note; the APK itself is unchanged and has now been validated.
