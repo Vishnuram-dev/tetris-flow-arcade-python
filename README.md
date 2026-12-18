@@ -4,15 +4,17 @@ A separate reference-inspired redesign of Tetris Flow. All gameplay, rendering, 
 
 ## Public test builds
 
-- Web: https://vishnuram-rr.github.io/tetris-flow-arcade-python/v1.1.1/
-- APK: https://github.com/Vishnuram-rr/tetris-flow-arcade-python/releases/download/v1.1.1/Tetris-Flow-Arcade-1.1.1.apk
-- Windows: https://github.com/Vishnuram-rr/tetris-flow-arcade-python/releases/download/v1.1.1/Tetris-Flow-Arcade-Windows-1.1.1.zip
+- Web: https://vishnuram-rr.github.io/tetris-flow-arcade-python/v1.1.2/
+- APK: https://github.com/Vishnuram-rr/tetris-flow-arcade-python/releases/download/v1.1.2/Tetris-Flow-Arcade-1.1.2.apk
+- Windows: https://github.com/Vishnuram-rr/tetris-flow-arcade-python/releases/download/v1.1.2/Tetris-Flow-Arcade-Windows-1.1.2.zip
 
 Android 8+ ARM64, package `com.tetrisflow.tetrisarcade`. The APK is test-signed and installs as a separate app, preserving every existing installation. Windows is unsigned: extract the entire ZIP and keep `_internal` beside the executable. The initial browser runtime download requires an internet connection; cached gameplay then works offline. These are test builds, not signed production Play Store submissions.
 
 ## Design scope: original gameplay preserved
 
-The gameplay screen is exactly the accepted version 1.0.1 design: original 480x900 canvas, board/grid/block drawing, stats, next preview, colors and five buttons (Pause, Left, Right, Rotate, Drop). The original rendering methods and palettes are reused directly. Pixel comparisons in both themes at four window sizes verify exact equality against reference fixtures generated read-only from the accepted source.
+The accepted gameplay layout is retained: 480x900 canvas, unchanged board/grid/block drawing, stats, next preview, colors and five visible buttons (Pause, Left, Right, Rotate, Drop). Version 1.1.2 applies the requested typography exception: rounded semibold headings/buttons/numbers, readable rounded small labels, and a six-pixel caption adjustment to clear the board edge. No panels or visible controls are moved or added. Original artwork/geometry is regression-tested in both themes using the legacy typeface, with only the corrected caption excluded from that comparison.
+
+Color and Theme selection is restricted to Settings > Colors & theme. Invisible gameplay hit areas are enlarged without changing visible button sizes or positions. Touch-down and drag-release use the same hit regions, preventing missed taps near edges.
 
 Reference-inspired gradients, glow outlines, shadows, glossy buttons and the colorful wordmark are restricted to menus, Settings, pause, help, leaderboard and game-over screens. Settings retains Light/Dark choices and minus/value/plus controls for starting level and sound volume. Gameplay uses its original Light/Dark palette and host background.
 
@@ -79,14 +81,23 @@ All five existing Tetris projects are untouched. This project is `D:/Tetris-Arca
 
 ## Completed validation
 
-- 60 Python tests passed, including hold rules/save migration, input repeat, scoring, levels, settings and non-overlapping layouts in both themes.
-- Real Chrome/WebAssembly: original gameplay layout at 320x568, 390x844, 844x390 and 1280x900; actual touch, Hold, rotation, Drop, idle gravity, numeric controls, themes, named scores, Continue, offline reload and no browser/Python errors.
+- 65 Python tests passed, including real finger-event input at five portrait sizes, caption clearance, rounded type, unchanged gameplay geometry, Hold/storage/scoring and settings.
+- Real Chrome/WebAssembly: original gameplay layout at five portrait and two wide/landscape sizes; actual touch, Hold, rotation, Drop, idle gravity, numeric controls, themes, named scores, Continue, offline reload and no browser/Python errors.
 - Native/WebAssembly: 160 seeded action states including Hold and all 25 gravity intervals matched.
-- Physical Moto g86 Power 5G / Android 16: starting level 25, volume, Hold once/after lock, rotation, Left/Right/Drop, automatic falling, themes via Settings, Settings return, Continue, background pause and force-stop/theme recovery passed. No Python traceback. Optional test diagnostics removed afterward.
+- Physical Android 1.1.2 testing: pending user unlock. The connected phone is locked/dozing, so SDL cannot create its visible surface. Prior 1.1.1 was physically validated; that is not claimed as validation of 1.1.2. The new APK is built/signed/alignment-checked and contains both bundled fonts and licenses.
 - Packaged Windows EXE launched in both themes, fell without input, captured screenshots and exited successfully.
 - APK signature, 16 KB ZIP/ELF alignment and 118 ARM64 native modules verified. No Kivy Python framework or HTML/CSS/JavaScript game assets in APK.
 - 444 audited source/asset hashes across the five existing projects remained unchanged.
 
 Android physical testing covers one ARM64 phone; other devices were not physically tested. Audio assets loaded and settings work; physical audibility/vibration were not independently confirmed in this UI regression run.
 
-Version 1.1.1 supersedes the unapproved gameplay redesign; gameplay pixel parity is required by the regression tests.
+Version 1.1.2 supersedes the unapproved gameplay redesign; gameplay geometry and original artwork are protected by regression tests; typography changes are explicitly permitted in 1.1.2.
+
+
+## 1.1.2 typography and portrait input
+
+The previous font was FreeSans. The new bundled static fonts use Fredoka at weight 600 for larger UI text and Nunito at weight 700 for small labels, approximating the reference image's rounded, bold style. The exact typeface used in the reference image is not known. Fonts are loaded from local assets, never fetched while playing. Sources, axes and hashes are recorded in `vendor/fonts/SOURCES.json`; both SIL Open Font License texts are included in app assets and packaged builds.
+
+Sources: [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka), [Nunito](https://github.com/google/fonts/tree/main/ofl/nunito). The generated static instances can optionally be rebuilt using fontTools 4.61.1; this is a development-only dependency, unnecessary to run or package the bundled game.
+
+Regression-first verification reproduced three issues before fixes: the wrong font rendering, the caption touching the board edge, and missed Pause taps just outside its visible border. The corrected tests and the full Python suite pass. Android device testing requires an awake, unlocked phone; a sleeping/keyguard-blocked surface must not be reported as an application crash.

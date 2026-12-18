@@ -1,5 +1,5 @@
 // Generated deployment infrastructure. All game code is Python.
-const CACHE='tetris-arcade-af1a81b8eac7';
+const CACHE='tetris-arcade-283cd1ab5dfe';
 const SHELL=['./','./index.html','./app.apk','./favicon.png','./icon.png','./manifest.webmanifest','https://pygame-web.github.io/cdn/0.9.3/pythons.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('tetris-arcade-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
